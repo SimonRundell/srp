@@ -1,0 +1,560 @@
+/* ---------------------------------------------------------------------- */
+/* Design tokens                                                          */
+/* ---------------------------------------------------------------------- */
+
+:root {
+  /* Colour */
+  --colour-bg: #f7f7f5;
+  --colour-surface: #ffffff;
+  --colour-text: #1d1f23;
+  --colour-text-muted: #5b6068;
+  --colour-primary: #1f6f5c;
+  --colour-primary-hover: #154f41;
+  --colour-accent: #e07a1f;
+  --colour-success: #2e7d32;
+  --colour-success-bg: #e3f3e4;
+  --colour-warning: #9c5400;
+  --colour-danger: #b3261e;
+  --colour-danger-bg: #fbe9e7;
+  --colour-border: #d9dbe0;
+
+  /* Type */
+  --font-body: 'Trebuchet MS', system-ui, sans-serif;
+  --font-code: 'Courier New', monospace;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.25rem;
+  --line-height: 1.55;
+
+  /* Space (4px scale) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  /* Shape and depth */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.08);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.1);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --colour-bg: #15171a;
+    --colour-surface: #1f2126;
+    --colour-text: #f0f1f3;
+    --colour-text-muted: #a8adb6;
+    --colour-primary: #4fbf9f;
+    --colour-primary-hover: #7dd4bb;
+    --colour-accent: #f0974a;
+    --colour-success: #5fc26b;
+    --colour-success-bg: #1e3324;
+    --colour-warning: #e0a63a;
+    --colour-danger: #e5665c;
+    --colour-danger-bg: #3a2220;
+    --colour-border: #3a3d44;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-md: 0 4px 12px rgb(0 0 0 / 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Base                                                                   */
+/* ---------------------------------------------------------------------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--colour-bg);
+  color: var(--colour-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--line-height);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+code,
+pre {
+  font-family: var(--font-code);
+}
+
+a {
+  color: var(--colour-primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--colour-primary);
+  outline-offset: 2px;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Layout                                                                 */
+/* ---------------------------------------------------------------------- */
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--space-4);
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding-bottom: var(--space-12);
+}
+
+.stage__callout {
+  font-weight: bold;
+  color: var(--colour-accent);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Header                                                                 */
+/* ---------------------------------------------------------------------- */
+
+.app-header {
+  background: var(--colour-surface);
+  border-bottom: 1px solid var(--colour-border);
+  padding: var(--space-4);
+}
+
+.app-header__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.app-header__top h1 {
+  font-size: var(--text-xl);
+  margin: 0;
+}
+
+.app-header__score {
+  margin: 0;
+  color: var(--colour-text-muted);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Stage progress                                                        */
+/* ---------------------------------------------------------------------- */
+
+.stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  list-style: none;
+  margin: var(--space-4) auto 0;
+  padding: 0;
+  max-width: 900px;
+}
+
+.stages__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--colour-text-muted);
+}
+
+.stages__dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--colour-border);
+  font-size: var(--text-sm);
+  font-weight: bold;
+}
+
+.stages__item--current {
+  color: var(--colour-text);
+  font-weight: bold;
+}
+
+.stages__item--current .stages__dot {
+  border-color: var(--colour-primary);
+  background: var(--colour-primary);
+  color: #fff;
+}
+
+.stages__item--done .stages__dot {
+  border-color: var(--colour-success);
+  background: var(--colour-success-bg);
+  color: var(--colour-success);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Uncle Bob                                                              */
+/* ---------------------------------------------------------------------- */
+
+.uncle-bob {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.uncle-bob__portrait {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.uncle-bob__bubble {
+  position: relative;
+  background: var(--colour-surface);
+  border: 2px solid var(--colour-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Code blocks                                                           */
+/* ---------------------------------------------------------------------- */
+
+.code-block {
+  background: var(--colour-surface);
+  border: 2px solid var(--colour-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: auto;
+}
+
+.code-block--messy {
+  border-color: var(--colour-danger);
+}
+
+.code-block--clean {
+  border-color: var(--colour-success);
+}
+
+.code-block__label {
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  font-weight: bold;
+  font-size: var(--text-sm);
+  background: var(--colour-bg);
+  border-bottom: 1px solid var(--colour-border);
+}
+
+.code-block pre {
+  margin: 0;
+  padding: var(--space-4);
+  font-size: var(--text-sm);
+  overflow-x: auto;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Reflection list                                                        */
+/* ---------------------------------------------------------------------- */
+
+.reflection-list {
+  padding-left: var(--space-6);
+}
+
+.reflection-list li {
+  margin-bottom: var(--space-2);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Before / after and why-it-matters                                     */
+/* ---------------------------------------------------------------------- */
+
+.before-after {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.why-grid__column {
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+
+.why-grid__column--before {
+  background: var(--colour-danger-bg);
+}
+
+.why-grid__column--after {
+  background: var(--colour-success-bg);
+}
+
+.why-grid__column h3 {
+  margin-top: 0;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Sort game                                                             */
+/* ---------------------------------------------------------------------- */
+
+.sort-game {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.sort-game__tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-height: 44px;
+}
+
+.sort-game__tray-empty {
+  color: var(--colour-text-muted);
+  font-style: italic;
+}
+
+.chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--colour-surface);
+  border: 2px solid var(--colour-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease);
+}
+
+.chip__label {
+  font-size: var(--text-sm);
+  font-weight: bold;
+}
+
+.chip__code {
+  font-size: var(--text-sm);
+  color: var(--colour-text-muted);
+  white-space: pre-wrap;
+}
+
+.chip--selected {
+  border-color: var(--colour-primary);
+  box-shadow: 0 0 0 3px rgb(31 111 92 / 0.2);
+}
+
+.chip--wrong {
+  border-color: var(--colour-danger);
+  animation: shake var(--duration-base) var(--ease);
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+.sort-game__buckets {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.bucket__dropzone {
+  width: 100%;
+  min-height: 72px;
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  background: var(--colour-surface);
+  border: 2px dashed var(--colour-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-align: left;
+}
+
+.bucket__dropzone:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.bucket__dropzone--active {
+  border-color: var(--colour-primary);
+  opacity: 1;
+}
+
+.bucket__dropzone--correct {
+  border-color: var(--colour-success);
+  background: var(--colour-success-bg);
+}
+
+.bucket__dropzone--incorrect {
+  border-color: var(--colour-danger);
+  background: var(--colour-danger-bg);
+}
+
+.bucket__name {
+  font-family: var(--font-code);
+  font-weight: bold;
+}
+
+.bucket__description {
+  font-size: var(--text-sm);
+  color: var(--colour-text-muted);
+}
+
+.bucket__placed {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.bucket__placed li {
+  font-size: var(--text-sm);
+  padding: var(--space-1) var(--space-2);
+  background: var(--colour-success-bg);
+  color: var(--colour-success);
+  border-radius: var(--radius-sm);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Buttons                                                               */
+/* ---------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-6);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--colour-border);
+  background: var(--colour-surface);
+  color: var(--colour-text);
+  font-size: var(--text-base);
+  font-weight: bold;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.btn--primary {
+  background: var(--colour-primary);
+  border-color: var(--colour-primary);
+  color: #fff;
+}
+
+.btn--primary:hover {
+  background: var(--colour-primary-hover);
+  border-color: var(--colour-primary-hover);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Completion                                                            */
+/* ---------------------------------------------------------------------- */
+
+.score-summary {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.score-summary p {
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Footer                                                                */
+/* ---------------------------------------------------------------------- */
+
+.site-footer {
+  border-top: 1px solid var(--colour-border);
+  padding: var(--space-4);
+  display: flex;
+  justify-content: center;
+}
+
+.site-footer__licence {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--colour-text-muted);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Breakpoints                                                           */
+/* ---------------------------------------------------------------------- */
+
+@media (min-width: 600px) {
+  .before-after,
+  .why-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 900px) {
+  .sort-game__buckets {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
